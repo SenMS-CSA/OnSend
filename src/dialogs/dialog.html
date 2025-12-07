@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OnSend Notification</title>
+        <!-- Office JavaScript API -->
+        <script type="text/javascript" src="./office-js/office.js"></script>
+  <!--  <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script> -->
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 400px;
+        }
+        .header {
+            font-size: 18px;
+            font-weight: 600;
+            color: #323130;
+            margin-bottom: 15px;
+        }
+        .message {
+            font-size: 14px;
+            color: #605E5C;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 2px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .primary {
+            background-color: #0078d4;
+            color: white;
+        }
+        .primary:hover {
+            background-color: #106ebe;
+        }
+        .secondary {
+            background-color: #f3f2f1;
+            color: #323130;
+        }
+        .secondary:hover {
+            background-color: #e1dfdd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header" id="header">Validation Error</div>
+        <div class="message" id="message"></div>
+        <div class="buttons">
+            <button class="secondary" onclick="cancel()">Cancel</button>
+            <button class="primary" onclick="sendAnyway()">Send Anyway</button>
+        </div>
+    </div>
+
+    <script>
+        Office.initialize = function () {
+            // Get message from query parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const message = urlParams.get('message') || 'There was an issue with your message.';
+            document.getElementById('message').textContent = message;
+        };
+
+        function sendAnyway() {
+            Office.context.ui.messageParent(JSON.stringify({ action: 'send' }));
+        }
+
+        function cancel() {
+            Office.context.ui.messageParent(JSON.stringify({ action: 'cancel' }));
+        }
+    </script>
+</body>
+</html>
